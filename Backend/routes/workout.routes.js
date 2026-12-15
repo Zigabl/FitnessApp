@@ -8,7 +8,7 @@ const uploadWorkoutMiddleware = require("../middleware/workoutImage.middleware")
 router.post("/create", authMiddleware, uploadWorkoutMiddleware.single("workoutImage"), controller.create);
 router.delete("/delete/:id", authMiddleware, controller.deleteOne);
 
-router.get("/all", authMiddleware, controller.getAll);
+router.get("/all", authMiddleware, controller.getAll); //all user workouts
 router.get("/get/:id", authMiddleware, controller.getOne); 
 
 module.exports = router;

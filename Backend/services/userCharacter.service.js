@@ -53,9 +53,20 @@ async function getAllUserCharacters() {
   return await userCharacters.find();
 }
 
+async function getLeaderboard() {
+
+  const characters = await userCharacters.find();
+
+  return characters.sort((a, b) => 
+    (b.strength + b.health + b.intelligence) / 3 -
+    (a.strength + a.health + a.intelligence) / 3
+  );
+}
+
 module.exports = {
   createUserCharacter,
   getUserCharacter,
   getMyCharacter,
-  getAllUserCharacters
+  getAllUserCharacters,
+  getLeaderboard
 };

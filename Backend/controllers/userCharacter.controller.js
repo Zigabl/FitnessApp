@@ -80,10 +80,30 @@ async function getAll(req, res) {
   }
 }
 
+async function getLeaderboard(req, res) {
+
+  try {
+    const leaderboard = await userCharacterService.getLeaderboard();
+
+    res.json({
+      success: true,
+      leaderboard,
+      message: "Leaderboard retrieved successfully"
+    });
+
+  } catch (err) {
+    res.status(400).json({
+      success: false,
+      message: err.message
+    });
+  }
+}
+
 
 module.exports = {
   create,
   getOne,
   getMe,
-  getAll
+  getAll,
+  getLeaderboard
 };
