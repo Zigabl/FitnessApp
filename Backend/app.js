@@ -7,6 +7,7 @@ const userCharacterRoutes = require("./routes/userCharacter.routes");
 const authRoutes = require("./routes/auth.routes");
 const workoutRoutes = require("./routes/workout.routes");
 const mealRoutes = require("./routes/meal.routes");
+const studyRoutes = require("./routes/study.routes");
 
 const path = require('path');
 
@@ -41,5 +42,6 @@ app.use("/api/userCharacter", userCharacterRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/workout", workoutRoutes);
 app.use("/api/meal", mealRoutes);
+app.use("/api/study", studyRoutes);
 
 module.exports = app;

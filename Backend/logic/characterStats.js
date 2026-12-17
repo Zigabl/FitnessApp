@@ -16,6 +16,22 @@ function applyStrengthBuff(durationHours, characterStrength) {
 
 }
 
+function applyIntelligenceBuff(durationHours, characterIntelligence) {
+
+    if (durationHours < 0.5) {
+        return characterIntelligence + 1;
+    }
+    else if (durationHours >= 0.5 && durationHours < 1) {
+        return characterIntelligence + 2;
+    }
+    else if (durationHours >= 1 && durationHours < 2) {
+        return characterIntelligence + 3;
+    }
+
+    return characterIntelligence + 5;
+
+}
+
 function applyHealthBuff(protein, characterHealth) {
 
     if (protein < 20) {
@@ -64,7 +80,24 @@ async function buffCharacterHealth(userId, protein) {
  
 }
 
+async function buffCharacterIntelligence(userId, durationHours) {
+
+    const character = await userCharacters.findOne({ userId });
+
+    if (!character) {
+        throw new Error("Character not found to buff intelligence");
+    }
+
+    character.intelligence = await applyIntelligenceBuff(durationHours, character.intelligence);
+
+    console.log(`Buffed character intelligence for user ${userId}. New intelligence: ${character.intelligence}`);
+
+    await character.save();
+ 
+}
+
 module.exports = {
   buffCharacterStrength,
-  buffCharacterHealth
+  buffCharacterHealth,
+  buffCharacterIntelligence
 };

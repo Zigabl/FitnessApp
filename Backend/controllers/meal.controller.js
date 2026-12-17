@@ -1,4 +1,4 @@
-const workoutService= require("../services/meal.service");
+const mealService= require("../services/meal.service");
 
 async function create(req, res) {
 
@@ -6,7 +6,7 @@ async function create(req, res) {
     const { title, protein, carbs, fats, calories, notes } = JSON.parse(req.body.meal); 
     const imagePath = req.file ? req.file.path : null;
     const userId = req.session.userId;
-    const meal = await workoutService.createMeal(userId, title, protein, carbs, fats, calories, notes, imagePath);
+    const meal = await mealService.createMeal(userId, title, protein, carbs, fats, calories, notes, imagePath);
 
     res.json({
       success: true,
@@ -26,7 +26,7 @@ async function getAllUser(req, res) {
 
   try {
     const { userId } = req.session;
-    const userMeals = await workoutService.getAllUserMeals(userId);
+    const userMeals = await mealService.getAllUserMeals(userId);
 
     res.json({
       success: true,
@@ -44,7 +44,7 @@ async function getOne(req, res) {
 
   try {
     const { id } = req.params; 
-    const meal = await workoutService.getMeal(id);
+    const meal = await mealService.getMeal(id);
 
     res.json({
       success: true,
@@ -61,7 +61,7 @@ async function getOne(req, res) {
 async function getAll(req, res) {
 
   try {
-    const meals = await workoutService.getAllMeals();
+    const meals = await mealService.getAllMeals();
 
     res.json({
       success: true,
@@ -79,7 +79,7 @@ async function deleteOne(req, res) {
 
   try {
     const { id } = req.params; 
-    const meal = await workoutService.deleteMeal(id);
+    const meal = await mealService.deleteMeal(id);
 
     res.json({
       success: true,
